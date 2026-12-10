@@ -1,38 +1,22 @@
+# OCA helpdesk 20.0 — client stack
 
-[![Support the OCA](https://odoo-community.org/readme-banner-image)](https://odoo-community.org/get-involved?utm_source=repo-readme)
+Temporary installable branch on `djchavex/helpdesk` while OCA 20.0 PRs are
+unmerged. **Not for OCA merge.**
 
-# helpdesk
-[![Runboat](https://img.shields.io/badge/runboat-Try%20me-875A7B.png)](https://runboat.odoo-community.org/builds?repo=OCA/helpdesk&target_branch=20.0)
-[![Pre-commit Status](https://github.com/OCA/helpdesk/actions/workflows/pre-commit.yml/badge.svg?branch=20.0)](https://github.com/OCA/helpdesk/actions/workflows/pre-commit.yml?query=branch%3A20.0)
-[![Build Status](https://github.com/OCA/helpdesk/actions/workflows/test.yml/badge.svg?branch=20.0)](https://github.com/OCA/helpdesk/actions/workflows/test.yml?query=branch%3A20.0)
-[![codecov](https://codecov.io/gh/OCA/helpdesk/branch/20.0/graph/badge.svg)](https://codecov.io/gh/OCA/helpdesk)
-[![Translation Status](https://translation.odoo-community.org/widgets/helpdesk-20-0/-/svg-badge.svg)](https://translation.odoo-community.org/engage/helpdesk-20-0/?utm_source=widget)
+Includes `helpdesk_mgmt` from OCA #1132 plus the 20.0 ports of the other
+modules (ours + Heliconia `helpdesk_mgmt_project` / `helpdesk_mgmt_sale`).
 
-<!-- /!\ do not modify above this line -->
+## Install on Odoo 20
 
-helpdesk
+```
+git clone -b 20.0-client https://github.com/djchavex/helpdesk.git
+```
 
-<!-- /!\ do not modify below this line -->
+Add that directory to `addons_path`. Install at least `helpdesk_mgmt`, then
+the extra modules the client needs.
 
-<!-- prettier-ignore-start -->
+External OCA deps still required at runtime for some modules:
 
-[//]: # (addons)
-
-This part will be replaced when running the oca-gen-addons-table script from OCA/maintainer-tools.
-
-[//]: # (end addons)
-
-<!-- prettier-ignore-end -->
-
-## Licenses
-
-This repository is licensed under [AGPL-3.0](LICENSE).
-
-However, each module can have a totally different license, as long as they adhere to Odoo Community Association (OCA)
-policy. Consult each module's `__manifest__.py` file, which contains a `license` key
-that explains its license.
-
-----
-OCA, or the [Odoo Community Association](http://odoo-community.org/), is a nonprofit
-organization whose mission is to support the collaborative development of Odoo features
-and promote its widespread use.
+- `helpdesk_mgmt_timesheet` → `hr_timesheet_time_control` (OCA/timesheet #977)
+- `helpdesk_mgmt_fieldservice` → OCA field-service 20.0 + `base_territory`
+- `helpdesk_mgmtsystem_nonconformity` → OCA management-system 20.0 chain
